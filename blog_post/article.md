@@ -1,34 +1,34 @@
 # Working with Large Language Models
-## Introduction: Nikky
+## Introduction <!--Nikky-->
 
 Nowadays many people regularly use AI chatbots. These chatbots “understand” text and talk with you like they are humans with an above average level of knowledge (…when they are not hallucinating or answering falsely ;-) ). Behind such bots and systems is usually a Large Language Model (LLM). This is an AI-model trained on enormous amount of texts, so that it can recognize the meaning and logic of language.
 
-## Why bother to adapt models to your application: Nikky
-### What are LLM’s used for in practice?
+<!-- ## Why bother to adapt models to your application: Nikky
+### What are LLM’s used for in practice? -->
 
-A cool characteristic of LLM’s, is that they can respond in a very logical and natural way. That is why they are currently used more and more to analyze text, but also to organize information and even to generate creative ideas. AI agents are now also gaining very much in popularity, these agents are using LLM’s and automatization to learn and automatize processes. Since we were interested in their potential on a real life application, we tested how we can use LLM’s in providing personalized packing lists to know what to take on your holiday, adventure travel and/or business trip.
+A cool characteristic of LLM’s, is that they can respond in a very logical and natural way. That is why they are currently used more and more to analyze text, but also to organize information and even to generate creative ideas. AI agents are now also gaining very much in popularity. These agents are using LLM’s and automatization to learn and automatize processes. Since we were interested in their potential on a real life application, we tested how we can use LLM’s in providing personalized packing lists to know what to take on your holiday, adventure travel and/or business trip.
 
 ## The application: Personalized Holiday packing lists
 
 The goal of the project is to develop a framework using LLM’s that automatically generates packing lists based on a textual description of a trip. This description can be really short (“a weekend camping in the mountains”) or much more elaborate (“10 days tour through Iceland in summer with hikes, camping and remote workdays. I will also do strength training, yoga and sleep outside”). The model will for instance try to understand the type, destination and duration of the trip, the season, and potential extra activities or characteristics and will then provide a list of potentially necessary items to pack for each trip.
 
-We tested several open source NLI en zero-shot models (such as BART and DeBERTa - more about them later) to see which one performs the best on several different indicators. We have found that the standard models and options are not always directly fittable to any situation, and that when you plan to ‘use an LLM in practice’ for your own application, you might need some extra steps to make the output more reliable, consistent and usable.
+We tested several open source Natural Language Inference (NLI) models for zero-shot classification (such as BART and DeBERTa - more about them later) to see which one performs the best on several different indicators. We have found that the standard models and options are not always directly fittable to any situation, and that when you plan to ‘use an LLM in practice’ for your own application, you might need some extra steps to make the output more reliable, consistent and usable.
 
 In this post, we hope to outline all the steps we took and share our search for the best approach and model. We will share the code we used and the considerations we had on the way, to provide you with the tools to start applying LLM’s for your own projects and applications.
 
-### Different types of (open-source) LLM’s
+### Zero-shot classification models
 
-So many different LLM’s exist, with each of them having strengths and weaknesses. Some well known models such as GPT, Claude, Gemeni, LlaMa and Mistral are used for text generation and chats/conversations. For applications such as our project, where a model should understand text and than provide a list based on categories that are taken from the provided description, classification and NLI models such as BART, DeBERTa and RoBERTa can be more suitable. These type of classification models are better in recognizing the meaning and then giving a fixed set of most probable categories as outputs.
+So many different LLM’s exist, with each of them having strengths and weaknesses. Some well known models such as GPT, Claude, Gemeni, LlaMa and Mistral are used for text generation and chats/conversations. For applications such as our project, where a model should understand text and than provide a list based on the provided description, classification and NLI models such as BART, DeBERTa and RoBERTa can be more suitable. These type of classification models are better in recognizing the meaning and then giving a fixed set of most probable categories as outputs, without running the risk of providing unexpected or irrelevant outputs.
 
-### Output: Free text or classification?
+<!--### Output: Free text or classification?-->
 
-When you use a normal text-generating LLM, there are many free parameters, and packing lists outcome can then become very chaotic and unstable over time. This is why a classification model can help in providing users with well structured packing lists with the necessary items for their trip. Of course, this choice highly depends on what you would like as a final output for your application. In case you want a conversation, the text generating models would be of better use. Since we really want to provide the user with a list of items based on categories derived from the trip description, using classification models as the base for the framework seemed to be more suitable for our application.
+When you use a normal text-generating LLM, there are many free parameters, and packing list outcomes can then become very chaotic and unstable. This is why a classification model can help in providing users with well structured packing lists with the necessary items for their trip. Of course, this choice highly depends on what you would like as a final output for your application. In case you want a conversation, the text generating models would be of better use. Since we really want to provide the user with a list of items based on categories derived from a trip description, classification models are a more suitable foundation for our application.
 
-### Trainability of LLM’s
+<!--### Trainability of LLM’s-->
 
-The existing LLM’s as mentioned in the above introduction can be either used “off-the-shelf” without modification, or you can provide them with extra information regarding your specific application. If you use an text-generating LLM, as a chatbot for your customer service, you can train the model by giving more information about your specific return policy, for instance. In case of the zero-shot models, you may specify categories specific to your application, so that you will always receive the estimates for that set of categories you’re interested in.
+The existing LLM’s as mentioned in the above introduction can be either used “off-the-shelf” without modification, or you can provide them with extra information regarding your specific application. If you use a text-generating LLM, as a chatbot for your customer service, you can train the model by giving more information about your specific return policy, for instance. In case of the zero-shot models, you can specify labels specific to your application, so that you will always receive the estimates for the set of labels that you’re interested in.
 
-### Open-source platforms and models
+<!--### Open-source platforms and models-->
 
 Many powerful LLM’s are available on platforms such as  
 - [Hugging Face](https://huggingface.co/)  
@@ -36,7 +36,7 @@ Many powerful LLM’s are available on platforms such as
 - [ModelScope](https://modelscope.cn/)  
 - [OpenRouter](https://openrouter.ai/)
 
-This makes it possible to use existing models, compare them before using on the platforms and adjust them to your own application without having to train a model from scratch.
+This makes it possible to use existing models, compare them before using them on the platforms and adjust them to your own application without having to train a model from scratch.
 
 For our project we have used models from Hugging Face with the  
 - [Transformers library](https://pypi.org/project/transformers/) in Python to test and combine models, and  
@@ -45,11 +45,11 @@ For our project we have used models from Hugging Face with the
 This means we can experiment with input and output in a visual interface, and observe the output of our models directly in an app.
 
 ## Implementation of packing list model
-### Set up: Anja
+### Set up <!--Anja-->
 
-To use the full functionality offered by Hugging Face (e.g. access to models, spaces, datasets, API access) you can create a free account on their website https://huggingface.co/.
+To use the full functionality offered by Hugging Face (e.g. access to models, spaces, datasets, API access) you need to create a free account on their website https://huggingface.co/.
 
-To develop our model, we use the Anaconda Navigator, which includes the package and environment manager conda, as well as Jupyter Notebook for writing and running Python code. You can download the Anaconda navigator from their website https://www.anaconda.com/products/navigator. (Python is installed automatically) 
+For our project, we use the Anaconda Navigator, which includes the package and environment manager conda, as well as Jupyter Notebook for writing and running Python code. You can download the Anaconda navigator from their website https://www.anaconda.com/products/navigator. (Python is installed automatically) 
 
 After installation you can use the command line to create a new environment to work in and install the required packages. The following commands create a new environment called hf_env and activate it:
 
@@ -135,14 +135,12 @@ print(json.dumps(output, indent=4))
 The scores represent the probabilities of the text belonging to a particular class label.
 
 This approach worked great! However, when using the API we ran into some limitations. 
-in particular, we were limited to 10 candidate labels for classification, which wasn't enough for our packing list model.
+In particular, we were limited to 10 candidate labels for classification, which wasn't enough for our packing list model, in which we want to provide packing lists longer than 10 items.
 
 
-### Predefine outputs/classes: Nikky
+### Local model implementation <!--: Anja-->
 
-### Model implementation: Anja
-
-Now we load the model locally and work with additional functionality. We import the required libraries and load our class labels from a JSON file. The last code block prints out these labels, grouped into several *superclasses*. For each superclass, we will use a dedicated zero-shot classification model that returns the most likely class label. This gives us a list of relevant labels for our trip, which we later map to specific packing item lists.
+Now we load the model locally to work with additional functionality. We import the required libraries and use the pipeline function to load the model *facebook/bart-large-mnli* from Hugging Face and run the same example from above. 
 
 ```python
 import json
@@ -150,6 +148,39 @@ import pandas as pd
 from tabulate import tabulate
 from transformers import pipeline
 
+model_name = "facebook/bart-large-mnli"
+classifier = pipeline("zero-shot-classification", model = model_name)
+
+input_text = "I just started to play tennis, and it's so much fun!"
+candidate_labels = ["technology", "sports", "politics", "health"]
+result = classifier(input_text, candidate_labels)
+
+print(json.dumps(result, indent=4))
+```
+
+```text
+{
+    "sequence": "I just started to play tennis, and it's so much fun!",
+    "labels": [
+        "sports",
+        "health",
+        "technology",
+        "politics"
+    ],
+    "scores": [
+        0.9877110123634338,
+        0.0066014681942760944,
+        0.004392770119011402,
+        0.0012947391951456666
+    ]
+}
+```
+
+It works! However, after creating a list of possible packing items for all kind of trips "by hand", we noticed that the models struggled to choose the right items from such a long list of labels. So we decided to break things down and provide shorter label lists for specific superclasses, which map to the packing items. For example, one superclass is "climate or season", with labels "cold destination / winter", "warm destination / summer", etc. from which the model then choses the most likely label based on the trip description. A dictionary is used later on to map the label to the corresponding packing items.
+
+We load the superclasses and their labels from a JSON file in the next code block and print them out. For each superclass, we then use a separate zero-shot classification model to pick the most likely label. This gives us a set of relevant labels for the trip.
+
+```python
 with open("packing_label_structure.json", "r") as file:
     candidate_labels = json.load(file)
 keys_list = list(candidate_labels.keys())
@@ -256,12 +287,10 @@ trip_length_days :
 	 7+ days
 ```
 
-Next, we use the pipeline function to load the model *facebook/bart-large-mnli* from Hugging Face. Then we pass the trip description together with the candidate labels for the *activity_type* superclass, to the classifier and print the results as a pandas DataFrame.
+For now, we'll pass the trip description together with the candidate labels for the *activity_type* superclass, to the classifier and print the results as a pandas DataFrame.
 
 ```python
-model_name = "facebook/bart-large-mnli"
 trip_descr = "I am planning a trip to Greece with my boyfriend, where we will visit two islands. We have booked an apartment on each island for a few days and plan to spend most of our time relaxing. Our main goals are to enjoy the beach, try delicious local food, and possibly go on a hike—if it’s not too hot. We will be relying solely on public transport. We’re in our late 20s and traveling from the Netherlands."
-classifier = pipeline("zero-shot-classification", model = model_name)
 result = classifier(trip_descr, candidate_labels["activity_type"])
 
 df = pd.DataFrame({
@@ -336,6 +365,7 @@ print(classes)
 ['going to the beach', 'relaxing', 'hiking']
 ```
 
+Great! Going to the beach, relaxing and hiking are all on the list. 
 Next, we write a function that automatically runs the predictions for each superclass based on a given trip description and try it out.
 
 ```python
@@ -383,7 +413,7 @@ Processing 9/9           superclass                              pred_class
 8    trip_length_days                                 7+ days
 ```
 
-And just like that, we get the predicted labels for our trip description. For each label, we’ve put together a matching list of items to pack. Next, we simply connect those trip labels to the packing items by loading a file with packing items and adding some code to our pred_trip function:
+Now that we have a set of labels for our trip description, we can map each label to a corresponding list of packing items. To do this, we load a file containing the packing items and extend our pred_trip function with a bit of additional code.
 
 ```python
 # Load packing item data
@@ -439,7 +469,7 @@ print(result[1])
 ```
 
 ```text
-            superclass                              pred_class
+           superclass                              pred_class
 0       activity_type                          beach vacation
 1          activities  [going to the beach, relaxing, hiking]
 2   climate_or_season               warm destination / summer
@@ -509,7 +539,6 @@ solar panel or portable charging system
 sun hat
 sunglasses
 sunscreen
-sunscreen and sunglasses
 sweater or hoodie
 swimwear
 t-shirts
@@ -518,9 +547,9 @@ underwear per day
 water bottle
 water bottle(s) or hydration bladder
 ```
-We are ready! But let's make it a bit more user friendly in the next step!
+We are ready! But let's make it a bit more user friendly and make an app in the next step.
 
-### Gradio App: Anja
+### Gradio App <!--Anja-->
 Gradio makes it easy to wrap machine learning functions into an interactive interface with inputs and outputs. All we need to do is pass our function pred_trip, along with the input and output formats and some default values into the gr.Interface function. 
 
 ```python
@@ -550,23 +579,24 @@ if __name__ == "__main__":
 And that's it. The app is now ready to take your trip description and return a packing list for your trip! 
 
 
-### Share your model: Anja
-**Hugging Face Spaces**
-A simple way to share your model with others is to use Hugging Face Spaces, where you can create a free Space that can be expanded later. Head to https://huggingface.co/spaces and click on "+ New Space". Choose 
+### Share your model with Hugging Face Spaces  <!--Anja-->
+A simple way to share your model with others is to use Hugging Face Spaces, where you can create a free Space and can upgrade it later. 
+
+Head to https://huggingface.co/spaces and click on "+ New Space". Then choose 
 * SDK: Gradio
 * Template: Blank
 * Space hardware CPU Basic
-Then click on "Create Space".
-Connected to your space is a remote git repository which makes is easy to push your model code to the Space. Once your Space is created you'll see its URL along with instructions on how to set it up.
+Ahter that, click on "Create Space".
+Each Space comes with its own remote Git repository, which makes is easy to push your model code. Once your Space is created you'll see its URL along with instructions on how to set it up.
 
 ```bash
 # When prompted for a password, use an access token with write permissions.
 # Generate one from your settings: https://huggingface.co/settings/tokens
 git clone https://huggingface.co/spaces/<username>/<space_name>
 ```
-As prompted, go to https://huggingface.co/settings/tokens to generate an access token. Click on *+ Create new token*, set the token type to *Write*. Give your token a name and click on *Create Token*. You'll use this token as a password to push to your remote repository. 
+As prompted, head over to https://huggingface.co/settings/tokens and create an access token. Click on *+ Create new token*, set the type to *Write*, give it a name, and click on *Create Token*. You'll use this token as a password to push to your remote repository. 
 
-Next, open the command line, navigate to where you want your project folder and clone the remote repository:
+Once that's done, open the command line, navigate to where you want your project folder and clone the remote repository:
 
 ```bash
 cd path/to/where/you/want/the-folder
@@ -574,7 +604,7 @@ git clone https://huggingface.co/spaces/<username>/<space-name>
 ```
 Put your project files into the newly created folder named <space-name>.
 
-The Space automatically runs whatever model code you put in a file called app.py. In your project folder, create that file (e.g. on mac in command line: touch app.py) and open it. Copy all relevant code for your Gradio app into this file and save it.
+Your Space will automatically run whatever code is in a file called app.py. In your project folder, create that file (e.g. on mac in command line: touch app.py) and open it. Then just copy all relevant code for your Gradio app into app.py and save it.
 
 ```python
 import json
@@ -652,7 +682,7 @@ if __name__ == "__main__":
 
 ```
 
-Additionally, in your project folder, create a plain text file named requirements.txt.
+You’ll also need to create a file called requirements.txt in your project folder.
 This file tells Hugging Face which Python dependencies to install before running your app.
 Add the following lines to your requirements.txt file and save it:
 
@@ -664,7 +694,7 @@ pandas
 gradio
 ```
 
-After that, navigate to your project folder, add, commit, and push your changes to the remote repository.
+Finally, go to your project folder, add your changes, commit them, and push everything to the remote repository.
 
 ```bash
 cd <space-name>
@@ -680,12 +710,12 @@ https://huggingface.co/spaces/<username>/<space-name>
 ```
 
 
-## Performance assessment: Anja
-To see how well different zero-shot classification models perform, we put together a small test data set of 10 trip descriptions with corresponding class labels. We then compared 12 of the most popular zero-shot classification Models available on Hugging Face. 
+## Performance assessment <!--Anja-->
+To get a sense of how well different zero-shot classification models perform, we put together a small test dataset with 10 trip descriptions and their corresponding labels. We then compared 12 of the most popular zero-shot classification models available on Hugging Face.
 
-We assessed performance using accuracy (#correct classifications/#total classifications) across all superclasses, excluding the activities superclass. Since a single trip can include multiple activities, we measured the percentage of correctly identified activities (#correctly identified/#total correct activities) and the percentage of wrongly predicted activities (#falsly predicted/#total predicted activities).
+We measured performance using accuracy (#correct classifications/#total classifications) across all superclasses, except for activities. Since a single trip can include multiple activities, we measured the percentage of correctly identified activities (#correctly identified/#total correct activities) and the percentage of wrongly predicted activities (#falsely predicted/#total predicted activities).
 
-We then calculated the average performance metrics across the test dataset for each model and ranked them based on their accuracy.
+We then averaged the performance metrics across the test dataset for each model and ranked them based on their accuracy.
 
 ```text
                                                         model  accuracy  true_ident  false_pred
@@ -703,7 +733,11 @@ We then calculated the average performance metrics across the test dataset for e
 11                                pongjin-roberta_with_kornli  0.233333    0.666667    0.452857
 ```
 
+Of the models we tested **MoritzLaurer-DeBERTa-v3-large-mnli-fever-anli-ling-wanli** performed the best.
 
-## Closing
-* Summary
-* Limitations
+## Conclusion
+Large language models clearly deserve the attention they are receiving. They open up new, creative ways of working with data and code, and are genuinely fun to explore. They can and do however produce outputs that are convincing but incorrect. Their language fluency invites the user to overtrust in their capabilities.
+
+Using e.g. zero-shot-classification models like in our example, is a way to introduce structure to the outcomes and make them more reliable. This balance between flexibility and control is where much of the practical value lies. 
+
+Working with LLMs is exciting precisely because it sits at this boundary: powerful tools that reward experimentation, but that require careful framing, validation, and a healthy dose of skepticism.
