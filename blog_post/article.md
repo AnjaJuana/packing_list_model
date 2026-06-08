@@ -736,6 +736,9 @@ We then averaged the performance metrics across the test dataset for each model 
 
 Of the models we tested **MoritzLaurer-DeBERTa-v3-large-mnli-fever-anli-ling-wanli** performed the best.
 
-## Closing
-* Summary
-* Limitations
+## Conclusion
+Large language models clearly deserve the attention they are receiving. They open up new, creative ways of working with data and code, and are genuinely fun to explore. They can and do however produce outputs that are convincing but incorrect. Their language fluency invites the user to overtrust in their capabilities.
+
+Using e.g. zero-shot-classification models like in our example, is a way to introduce structure to the outcomes and make them more reliable. This balance between flexibility and control is where much of the practical value lies. 
+
+Working with LLMs is exciting precisely because it sits at this boundary: powerful tools that reward experimentation, but that require careful framing, validation, and a healthy dose of skepticism.
