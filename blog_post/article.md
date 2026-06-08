@@ -469,7 +469,7 @@ print(result[1])
 ```
 
 ```text
-            superclass                              pred_class
+           superclass                              pred_class
 0       activity_type                          beach vacation
 1          activities  [going to the beach, relaxing, hiking]
 2   climate_or_season               warm destination / summer
@@ -539,7 +539,6 @@ solar panel or portable charging system
 sun hat
 sunglasses
 sunscreen
-sunscreen and sunglasses
 sweater or hoodie
 swimwear
 t-shirts
@@ -714,7 +713,7 @@ https://huggingface.co/spaces/<username>/<space-name>
 ## Performance assessment <!--Anja-->
 To get a sense of how well different zero-shot classification models perform, we put together a small test dataset with 10 trip descriptions and their corresponding labels. We then compared 12 of the most popular zero-shot classification models available on Hugging Face.
 
-We measured performance using accuracy (#correct classifications/#total classifications) across all superclasses, except for activities. Since a single trip can include multiple activities, we measured the percentage of correctly identified activities (#correctly identified/#total correct activities) and the percentage of wrongly predicted activities (#falsly predicted/#total predicted activities).
+We measured performance using accuracy (#correct classifications/#total classifications) across all superclasses, except for activities. Since a single trip can include multiple activities, we measured the percentage of correctly identified activities (#correctly identified/#total correct activities) and the percentage of wrongly predicted activities (#falsely predicted/#total predicted activities).
 
 We then averaged the performance metrics across the test dataset for each model and ranked them based on their accuracy.
 
